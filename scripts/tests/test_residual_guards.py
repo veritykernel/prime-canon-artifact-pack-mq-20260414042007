@@ -14,8 +14,9 @@ from immutable_receipt import write_new
 from validate_pack import MAX_OBJECT_BYTES, MAX_SCALAR_CHARS, check_tree_bound, load_yaml
 from check_render_drift import inspect
 from check_publish_guard_trusted import FROZEN_FILES, check_candidate
+from check_publish_guard_usage import is_suspicious_publish_script
 from object_identity import index_repo
-from publish_verified_subject import publish
+from publish_verified_subject import DEFAULT_STAGE_ROOT, publish
 from safe_pack_io import ensure_directory, write_new_bytes
 from scout_contradictions_and_supersession import MAX_TOTAL_INPUT_BYTES, candidate_pairs, read_yaml as read_scout_yaml
 from verify_trusted_python import verify as verify_trusted_python
@@ -38,6 +39,16 @@ class ResidualGuardTests(unittest.TestCase):
     def stage_pack(self):
         for directory in ("canon", "receipts", "views", "control", "schemas"):
             shutil.copytree(SOURCE / directory, self.repo / directory)
+
+    def test_private_default_target_and_direct_stage_writes_are_guarded(self):
+        target = yaml.safe_load((SOURCE / "control" / "publish" / "publish-targets.default.yaml").read_text())[
+            "subjects"][SUBJECT]["rendered_markdown_path"]
+        self.assertEqual(DEFAULT_STAGE_ROOT, Path("/Users/Shared/prime-canon-stage"))
+        self.assertEqual(Path(target), DEFAULT_STAGE_ROOT / f"{SUBJECT}.rendered.md")
+        for stage in ("/Users/Shared/prime-canon-stage", "/Users/Shared/nuum-work/stage"):
+            with self.subTest(stage=stage):
+                self.assertTrue(is_suspicious_publish_script(
+                    f"install -m 0644 packet.md {stage}/{SUBJECT}.rendered.md"))
 
     def test_immutable_writer_preserves_existing_receipt(self):
         path = self.repo / "receipt.yaml"

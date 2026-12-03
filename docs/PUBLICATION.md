@@ -1,7 +1,8 @@
 # Rendered publication
 
 Use `scripts/publish_rendered_subject.sh <subject-slug>` for the configured
-stage destination. The target directory must already exist. The guard accepts
+stage destination at `/Users/Shared/prime-canon-stage`. The target directory
+must already exist with safe ownership and permissions. The guard accepts
 only this verified publisher or its no-effect dry run.
 
 Set `PRIME_CANON_TRUSTED_PYTHON` to a separately qualified, absolute Python
