@@ -21,6 +21,7 @@ PUBLISH_PATTERNS = [
     r'\bmv\s+["\']?views/rendered/',
     r'\bscp\b.*views/rendered/',
     r'/Users/Shared/nuum-work/stage/.*\.rendered\.md',
+    r'/Users/Shared/prime-canon-stage/.*\.rendered\.md',
 ]
 
 def is_suspicious_publish_script(text: str) -> bool:

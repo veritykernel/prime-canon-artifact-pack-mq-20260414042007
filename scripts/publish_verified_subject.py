@@ -19,7 +19,7 @@ from safe_pack_io import read_bytes
 
 MAX_RENDER = 16 * 1024 * 1024
 MAX_YAML = 2 * 1024 * 1024
-DEFAULT_STAGE_ROOT = Path("/Users/Shared/nuum-work/stage")
+DEFAULT_STAGE_ROOT = Path("/Users/Shared/prime-canon-stage")
 
 
 def _yaml(repo: Path, relative: str) -> dict:
