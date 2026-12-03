@@ -79,3 +79,5 @@ spec:
     critical contradiction.
   deciding_surface: agent
   override_used: false
+
+# canary: immutable receipt byte change
